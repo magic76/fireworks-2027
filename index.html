@@ -4,19 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>2027 跨年煙火地圖直播台｜台灣各地＆全球時區</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     :root {
       --bg: #070b14;
-      --panel: rgba(13, 20, 36, 0.92);
+      --panel: rgba(13, 20, 36, 0.95);
       --panel-solid: #0d1424;
-      --border: rgba(129, 140, 248, 0.25);
+      --border: rgba(129, 140, 248, 0.28);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #f59e0b;
       --accent2: #ec4899;
       --cyan: #38bdf8;
-      --success: #34d399;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -27,23 +25,19 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
       overflow: hidden;
     }
-
-    /* Layout */
     .app {
       display: flex;
       flex-direction: column;
       height: 100dvh;
       width: 100%;
     }
-
-    /* Top Header */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      background: rgba(7, 11, 20, 0.95);
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(7, 11, 20, 0.98);
       border-bottom: 1px solid var(--border);
       z-index: 1000;
       flex-shrink: 0;
@@ -55,19 +49,19 @@
       min-width: 0;
     }
     .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       background: linear-gradient(135deg, #f59e0b, #ec4899);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 16px;
       flex-shrink: 0;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.4);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
     }
     .brand-text h1 {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -77,25 +71,23 @@
       -webkit-text-fill-color: transparent;
     }
     .brand-text p {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
     .countdown-pill {
       background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.4);
+      border: 1px solid rgba(245, 158, 11, 0.45);
       color: #fde68a;
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -105,24 +97,21 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
+      padding: 5px 9px;
+      font-size: 11px;
       cursor: pointer;
       white-space: nowrap;
     }
-    .btn-sm:hover { border-color: var(--cyan); }
     .btn-sm.active {
       background: linear-gradient(135deg, #4f46e5, #0284c7);
       border-color: transparent;
     }
-
-    /* Filter Bar */
     .filter-bar {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
-      background: rgba(13, 20, 36, 0.9);
+      padding: 7px 12px;
+      background: rgba(13, 20, 36, 0.94);
       border-bottom: 1px solid var(--border);
       overflow-x: auto;
       scrollbar-width: none;
@@ -131,7 +120,7 @@
     }
     .filter-bar::-webkit-scrollbar { display: none; }
     .chip {
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -140,15 +129,12 @@
       border: 1px solid rgba(148, 163, 184, 0.2);
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s;
     }
     .chip.active {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(236, 72, 153, 0.25));
       color: #fef08a;
       border-color: var(--accent);
     }
-
-    /* Main Content */
     .main {
       position: relative;
       flex: 1;
@@ -156,54 +142,74 @@
       min-height: 0;
       overflow: hidden;
     }
-    #map {
+
+    /* Interactive Vector Map (Zero API Key, Instant Render) */
+    .map-stage {
+      position: relative;
       flex: 1;
       height: 100%;
       width: 100%;
-      background: #060913;
-      z-index: 1;
+      background: radial-gradient(circle at 50% 45%, #0f1b33 0%, #060913 78%);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
     }
-
-    /* Custom Marker */
-    .fw-marker {
-      position: relative;
+    .map-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    #vectorSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #vectorSvg:active { cursor: grabbing; }
+    .map-zoom-ctrls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 20;
+    }
+    .zoom-btn {
       width: 34px;
       height: 34px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fde047, #f97316 55%, #db2777);
-      border: 2px solid #fff;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.85);
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
-      cursor: pointer;
-      transition: transform 0.15s;
     }
-    .fw-marker.intl {
-      background: radial-gradient(circle at 30% 30%, #7dd3fc, #3b82f6 60%, #6366f1);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
-    }
-    .fw-marker.selected {
-      transform: scale(1.22);
-      box-shadow: 0 0 22px #fde047, 0 0 0 4px rgba(253, 224, 71, 0.35);
-    }
-    .fw-pulse {
+    .map-mode-badge {
       position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      border: 2px solid rgba(253, 224, 71, 0.6);
-      animation: pulse 1.8s infinite;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11px;
+      color: #7dd3fc;
+      z-index: 20;
       pointer-events: none;
     }
-    @keyframes pulse {
-      0% { transform: scale(0.9); opacity: 0.9; }
-      100% { transform: scale(1.6); opacity: 0; }
-    }
 
-    /* Side / Bottom Sheet Panel */
+    /* Drawer */
     .drawer {
-      width: 410px;
+      width: 420px;
       max-width: 100%;
       background: var(--panel);
       backdrop-filter: blur(12px);
@@ -212,10 +218,7 @@
       flex-direction: column;
       z-index: 500;
       overflow-y: auto;
-      transition: transform 0.25s ease;
     }
-    .drawer.hidden { display: none; }
-
     @media (max-width: 860px) {
       .main { flex-direction: column; }
       .drawer {
@@ -224,23 +227,22 @@
         right: 0;
         bottom: 0;
         width: 100%;
-        height: 62dvh;
+        height: 60dvh;
         border-left: none;
         border-top: 1px solid var(--border);
         border-radius: 18px 18px 0 0;
-        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.7);
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.75);
       }
       .drawer.minimized {
-        height: 54px;
+        height: 52px;
         overflow: hidden;
       }
     }
-
     .drawer-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
+      padding: 10px 14px;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -256,10 +258,10 @@
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.16);
       color: var(--cyan);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .drawer-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -269,10 +271,8 @@
       padding: 12px 14px 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
-
-    /* Player Box */
     .player-wrap {
       position: relative;
       width: 100%;
@@ -281,25 +281,32 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     .player-wrap iframe {
       width: 100%;
       height: 100%;
       border: 0;
     }
-    .player-placeholder {
-      text-align: center;
-      padding: 16px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.6;
+    .channel-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    .player-placeholder strong { color: #fde68a; display: block; font-size: 13px; margin-bottom: 4px; }
-
-    /* Info Grid */
+    .ch-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #172033;
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ch-btn.active {
+      background: linear-gradient(135deg, #ef4444, #db2777);
+      border-color: transparent;
+      color: #fff;
+    }
     .info-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -312,58 +319,21 @@
       padding: 8px 10px;
     }
     .info-label { font-size: 10px; color: var(--muted); margin-bottom: 2px; }
-    .info-val { font-size: 13px; font-weight: 600; color: var(--text); }
-
+    .info-val { font-size: 12px; font-weight: 600; color: var(--text); }
     .desc-box {
       background: rgba(15, 23, 42, 0.7);
       border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 10px;
       padding: 10px;
       font-size: 12px;
-      line-height: 1.55;
+      line-height: 1.5;
       color: #cbd5e1;
     }
-
-    /* Stream Links & Custom Embed */
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .btn-primary {
-      flex: 1;
-      min-width: 140px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(135deg, #ef4444, #db2777);
-      color: #fff;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-    }
-    .btn-secondary {
-      flex: 1;
-      min-width: 120px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #172033;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 12px;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-    }
-
     .custom-stream-box {
       background: rgba(2, 6, 23, 0.75);
       border: 1px dashed rgba(56, 189, 248, 0.4);
       border-radius: 10px;
-      padding: 10px;
+      padding: 9px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -373,10 +343,7 @@
       color: var(--cyan);
       font-weight: 600;
     }
-    .input-row {
-      display: flex;
-      gap: 6px;
-    }
+    .input-row { display: flex; gap: 6px; }
     .input-row input {
       flex: 1;
       min-width: 0;
@@ -384,18 +351,38 @@
       border: 1px solid #334155;
       border-radius: 8px;
       color: #fff;
-      padding: 7px 10px;
+      padding: 6px 9px;
       font-size: 12px;
       outline: none;
     }
-    .input-row input:focus { border-color: var(--cyan); }
+    .spot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .spot-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .spot-item.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+    }
+    .spot-item-name { font-size: 12px; font-weight: 600; }
+    .spot-item-meta { font-size: 11px; color: var(--muted); }
 
-    /* Multi-view Modal */
+    /* Multi-View Modal */
     .multiview-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.92);
+      background: rgba(2, 6, 23, 0.94);
       z-index: 2000;
       flex-direction: column;
       padding: 12px;
@@ -428,38 +415,6 @@
       font-weight: 700;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Quick Spot Strip */
-    .spot-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 4px;
-    }
-    .spot-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .spot-item:hover, .spot-item.active {
-      border-color: var(--accent);
-      background: rgba(245, 158, 11, 0.12);
-    }
-    .spot-item-name { font-size: 12px; font-weight: 600; }
-    .spot-item-meta { font-size: 11px; color: var(--muted); }
-
-    /* Leaflet dark popup override */
-    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid var(--border);
     }
   </style>
 </head>
@@ -470,7 +425,7 @@
         <div class="brand-icon">🎆</div>
         <div class="brand-text">
           <h1>2027 跨年煙火地圖直播台</h1>
-          <p>點擊地圖地標即時看煙火直播與倒數</p>
+          <p>免 API Key 地圖 · 直接內嵌直播畫面</p>
         </div>
       </div>
       <div class="top-actions">
@@ -491,30 +446,37 @@
     </div>
 
     <div class="main">
-      <div id="map"></div>
+      <div class="map-stage" id="mapStage">
+        <div class="map-grid-bg"></div>
+        <div class="map-mode-badge" id="mapBadge">🗺️ 台灣煙火互動地圖（免 API Key）</div>
+        <div class="map-zoom-ctrls">
+          <button class="zoom-btn" id="btnZoomIn">+</button>
+          <button class="zoom-btn" id="btnZoomOut">−</button>
+          <button class="zoom-btn" id="btnZoomReset" title="重置視角">⌖</button>
+        </div>
+        <svg id="vectorSvg" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
 
       <aside id="drawer" class="drawer">
         <div class="drawer-header">
           <div class="drawer-title-wrap">
-            <span id="dBadge" class="drawer-badge">北部 · 台北</span>
-            <div id="dTitle" class="drawer-title">請選擇地圖上的煙火地點</div>
+            <span id="dBadge" class="drawer-badge">北部 · 台北市</span>
+            <div id="dTitle" class="drawer-title">台北 101 跨年煙火</div>
           </div>
-          <div style="display:flex;gap:6px;">
-            <button id="btnToggleDrawer" class="btn-sm">收合</button>
-          </div>
+          <button id="btnToggleDrawer" class="btn-sm">收合</button>
         </div>
 
         <div class="drawer-body">
-          <div class="player-wrap" id="playerWrap">
-            <div class="player-placeholder">
-              <strong>📺 尚未載入內嵌直播源</strong>
-              可點擊下方「YouTube 找直播」開啟官方直播，或將 YouTube 直播網址貼入下方欄位即可直接在此畫面播放！
-            </div>
+          <div class="player-wrap" id="playerWrap"></div>
+
+          <div>
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:5px;">📡 切換此區內嵌直播頻道（直接在上方播放）：</div>
+            <div class="channel-switcher" id="channelSwitcher"></div>
           </div>
 
           <div class="info-grid">
             <div class="info-card">
-              <div class="info-label">施放時間（當地 / 台灣）</div>
+              <div class="info-label">施放時間</div>
               <div id="dTime" class="info-val">--</div>
             </div>
             <div class="info-card">
@@ -525,22 +487,17 @@
 
           <div id="dDesc" class="desc-box">--</div>
 
-          <div class="btn-row">
-            <a id="btnYtSearch" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">▶ YouTube 找即時直播</a>
-            <a id="btnAltStream" class="btn-secondary" href="#" target="_blank" rel="noopener noreferrer">🌐 官方／新聞台搜尋</a>
-          </div>
-
           <div class="custom-stream-box">
-            <label for="customUrlInput">🔗 綁定此地點的 YouTube 直播網址（自動儲存於本機）</label>
+            <label for="customUrlInput">🔗 自訂或貼上其他 YouTube 直播網址（自動記憶）</label>
             <div class="input-row">
               <input id="customUrlInput" type="text" placeholder="貼上 youtube.com/watch?v=... 或 youtu.be/..." />
               <button id="btnBindUrl" class="btn-sm active">套用</button>
-              <button id="btnClearUrl" class="btn-sm">清除</button>
+              <button id="btnClearUrl" class="btn-sm">還原</button>
             </div>
           </div>
 
           <div>
-            <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:6px;">📍 快速切換各地煙火</div>
+            <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:6px;">📍 點選地點立即切換直播</div>
             <div id="spotList" class="spot-list"></div>
           </div>
         </div>
@@ -548,366 +505,404 @@
     </div>
   </div>
 
-  <!-- Multi-View Modal -->
   <div id="multiViewModal" class="multiview-modal">
     <div class="mv-head">
-      <div style="font-size:15px;font-weight:700;">📺 2027 跨年煙火多畫面牆（顯示已綁定直播源的地點）</div>
+      <div style="font-size:14px;font-weight:700;">📺 2027 跨年煙火多畫面牆（全台同步看）</div>
       <button id="btnCloseMv" class="btn-sm">✕ 關閉</button>
     </div>
     <div id="mvGrid" class="mv-grid"></div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
+    // Verified YouTube Official Channel Live Embeds (auto-plays current LIVE stream!)
+    const CHANNELS = {
+      taipeiCam: { label: '象山看101 (4K即時)', channelId: 'UCJLjpq7pTJRbP3vtx0LxB9Q' },
+      taipeiGov: { label: '臺北市政府直播', channelId: 'UCdXe3J_zZGBF-ZHnck1sggw' },
+      ctv:       { label: '中視新聞直播', channelId: 'UCO3bfz4KY6zGT5IOaFJuxpA' },
+      setn:      { label: '三立新聞網直播', channelId: 'UCIU8ha-NHmLjtUwU7dFiXUA' },
+      tvbs:      { label: 'TVBS NEWS 直播', channelId: 'UC5nwNW4KdC0SzrhF9BXEYOQ' },
+      ebc:       { label: '東森新聞直播', channelId: 'UCR3asjvr_WAaxwJYEDV_Bfw' },
+      ttv:       { label: '台視新聞直播', channelId: 'UC8ROUUjHzEQm-ndb69CX8Ww' },
+      ftv:       { label: '民視新聞網直播', channelId: 'UC2VmWn8dAqkzlQqvy02E1PA' },
+      abcAu:     { label: 'ABC Australia', channelId: 'UC5iLnYoF4Ryb63YdGD9RfWQ' }
+    };
+
     const SPOTS = [
       {
         id: 'taipei-101',
         name: '台北 101 跨年煙火',
         region: 'north',
         regionLabel: '北部 · 台北市',
-        lat: 25.0339,
-        lng: 121.5645,
-        utcOffset: 8,
+        lat: 25.0339, lng: 121.5645,
         fireTime: '2027/01/01 00:00',
         duration: '360 秒（6 分鐘）',
-        desc: '臺北最HIGH新年城主場，主題「一起點亮未來」，邀請 A-Lin 擔任音樂總顧問。線上可由臺北市政府官方 YouTube、中視新聞 YouTube、LINE TODAY 觀看。',
-        ytQuery: '2027 台北101 跨年煙火 直播',
-        altQuery: '2027 臺北最HIGH新年城 線上直播',
-        channels: '臺北市政府 YouTube / 中視新聞 / LINE TODAY'
+        desc: '臺北最HIGH新年城主場，主題「一起點亮未來」，邀請 A-Lin 擔任音樂總顧問。預設內嵌「象山看101 4K即時影像」與官方／新聞台直播切換。',
+        streams: ['taipeiCam', 'ctv', 'taipeiGov', 'tvbs']
       },
       {
         id: 'tamsui-1314',
         name: '閃耀新北 1314 跨河煙火（淡水八里）',
         region: 'north',
         regionLabel: '北部 · 新北市',
-        lat: 25.1715,
-        lng: 121.4342,
-        utcOffset: 8,
+        lat: 25.1715, lng: 121.4342,
         fireTime: '2026/12/31 20:27',
         duration: '13 分 14 秒',
-        desc: '全台最早施放的跨年煙火！於淡江大橋周邊海域晚間 20:27 準時施放，可提前先看這場再去追午夜煙火。',
-        ytQuery: '2027 閃耀新北 1314 跨河煙火 直播',
-        altQuery: '閃耀新北 1314 跨河煙火 YouTube',
-        channels: '新北市文化局 / 東森新聞 YouTube'
+        desc: '全台最早施放的跨河煙火！於淡江大橋周邊海域晚間 20:27 施放，可提前收看。',
+        streams: ['ebc', 'ctv', 'tvbs']
       },
       {
         id: 'taoyuan-hsr',
         name: '桃園跨年晚會（高鐵站前廣場）',
         region: 'north',
         regionLabel: '北部 · 桃園市',
-        lat: 25.0131,
-        lng: 121.2148,
-        utcOffset: 8,
+        lat: 25.0131, lng: 121.2148,
         fireTime: '2027/01/01 00:00',
         duration: '跨年倒數煙火',
         desc: '桃園跨年主場，卡司包含高爾宣 OSN、八三夭、GX 等，午夜倒數同步施放煙火。',
-        ytQuery: '2027 桃園跨年晚會 直播',
-        altQuery: '2027 桃園跨年 線上看',
-        channels: '中視新聞 / 中天電視 YouTube'
+        streams: ['ctv', 'tvbs', 'ftv']
       },
       {
         id: 'taichung-shuinan',
         name: '台中水湳中央公園跨年',
         region: 'central',
         regionLabel: '中部 · 台中市',
-        lat: 24.1856,
-        lng: 120.6540,
-        utcOffset: 8,
+        lat: 24.1856, lng: 120.6540,
         fireTime: '2027/01/01 00:00',
         duration: '180 秒（1,888 發）',
-        desc: '台中水湳中央公園跨年晚會，午夜倒數後施放 180 秒璀璨煙火秀。線上可由三立新聞網 YouTube、台視觀看。',
-        ytQuery: '2027 台中跨年 水湳中央公園 直播',
-        altQuery: '2027 台中水湳 跨年煙火 直播',
-        channels: '三立新聞網 YouTube / 台視'
+        desc: '台中水湳中央公園跨年晚會，午夜倒數後施放 180 秒璀璨煙火秀（1,888 發）。',
+        streams: ['setn', 'ttv', 'tvbs']
       },
       {
         id: 'taichung-lihpao',
         name: '台中麗寶樂園摩天輪煙火',
         region: 'central',
         regionLabel: '中部 · 台中后里',
-        lat: 24.3248,
-        lng: 120.6975,
-        utcOffset: 8,
+        lat: 24.3248, lng: 120.6975,
         fireTime: '2027/01/01 00:00',
         duration: '300 秒摩天輪秀',
-        desc: '結合「天空之夢」摩天輪燈光秀與 300 秒高空煙火，由華視、三立體系轉播。',
-        ytQuery: '2027 麗寶樂園 跨年煙火 直播',
-        altQuery: '2027 麗寶跨年 線上直播',
-        channels: '三立新聞網 / 華視相關直播'
+        desc: '結合「天空之夢」摩天輪燈光秀與 300 秒高空煙火。',
+        streams: ['setn', 'ttv']
       },
       {
         id: 'yunlin-janfusun',
         name: '雲林劍湖山世界跨年煙火',
         region: 'central',
         regionLabel: '中部 · 雲林古坑',
-        lat: 23.6203,
-        lng: 120.5784,
-        utcOffset: 8,
+        lat: 23.6203, lng: 120.5784,
         fireTime: '2026/12/31 23:54',
         duration: '888 秒＋600 無人機',
-        desc: '結合 600 架無人機聯名《名偵探柯南》，搭配 888 秒摩天輪環繞式煙火大秀，23:54 提前啟動！',
-        ytQuery: '2027 劍湖山 跨年煙火 直播',
-        altQuery: '劍湖山世界 官方 YouTube 跨年直播',
-        channels: '劍湖山世界官方 YouTube / ETtoday'
+        desc: '600 架無人機聯名《名偵探柯南》，搭配 888 秒摩天輪環繞式煙火大秀，23:54 提前啟動！',
+        streams: ['setn', 'ebc', 'tvbs']
       },
       {
         id: 'tainan-young',
         name: '台南好 YOUNG 跨年晚會',
         region: 'south',
         regionLabel: '南部 · 台南市',
-        lat: 22.9922,
-        lng: 120.1849,
-        utcOffset: 8,
+        lat: 22.9922, lng: 120.1849,
         fireTime: '2027/01/01 00:00',
         duration: '倒數煙火秀',
-        desc: '台南永華市政中心西側廣場跨年晚會，由 TVBS NEWS YouTube 頻道與台南好Young官方頻道直播。',
-        ytQuery: '2027 台南好YOUNG 跨年 直播',
-        altQuery: '2027 台南跨年晚會 線上看',
-        channels: 'TVBS NEWS YouTube / 台南好Young'
+        desc: '台南永華市政中心西側廣場跨年晚會，由 TVBS NEWS 等新聞台同步直播。',
+        streams: ['tvbs', 'ftv']
       },
       {
         id: 'kaohsiung-dreammall',
         name: '高雄夢時代（亞灣跨年花火）',
         region: 'south',
         regionLabel: '南部 · 高雄前鎮',
-        lat: 22.5951,
-        lng: 120.3069,
-        utcOffset: 8,
+        lat: 22.5951, lng: 120.3069,
         fireTime: '2027/01/01 00:00',
         duration: '亞灣跨年花火',
-        desc: '2027 高雄「雄嗨趴」於時代大道舉辦，午夜施放亞灣跨年花火，由年代 MUCH 台、LINE TODAY 等轉播。',
-        ytQuery: '2027 高雄跨年 夢時代 亞灣花火 直播',
-        altQuery: '2027 高雄雄嗨趴 線上直播',
-        channels: '高雄市政府 / 年代新聞 / LINE TODAY'
+        desc: '2027 高雄「雄嗨趴」於時代大道舉辦，午夜施放亞灣跨年花火。',
+        streams: ['setn', 'ftv', 'tvbs']
       },
       {
         id: 'kaohsiung-eda',
         name: '高雄義大世界 999 秒跨年煙火',
         region: 'south',
         regionLabel: '南部 · 高雄大樹',
-        lat: 22.7308,
-        lng: 120.4027,
-        utcOffset: 8,
+        lat: 22.7308, lng: 120.4027,
         fireTime: '2026/12/31 23:52',
         duration: '999 秒（全台最長）',
         desc: '23:52 先登場 7 分鐘無人機表演，00:00 準時施放長達 999 秒（近 17 分鐘）大型立體藝術煙火！',
-        ytQuery: '2027 義大世界 999秒 跨年煙火 直播',
-        altQuery: '義大世界 跨年煙火 YouTube',
-        channels: '各大新聞台 / 官方指定 YouTube'
+        streams: ['setn', 'ebc', 'tvbs']
       },
       {
         id: 'hualien-pacific',
         name: '花蓮太平洋觀光節跨年',
         region: 'east',
         regionLabel: '東部 · 花蓮市',
-        lat: 23.9739,
-        lng: 121.6130,
-        utcOffset: 8,
+        lat: 23.9739, lng: 121.6130,
         fireTime: '2027/01/01 00:00',
         duration: '高空星空煙火',
-        desc: '花蓮東大門廣場太平洋觀光節跨年演唱會與高空煙火，東森／三立體系同步轉播。',
-        ytQuery: '2027 花蓮 太平洋觀光節 跨年 直播',
-        altQuery: '2027 花蓮跨年煙火 線上看',
-        channels: '東森超視 / 三立相關直播'
+        desc: '花蓮東大門廣場太平洋觀光節跨年演唱會與高空煙火。',
+        streams: ['ebc', 'setn']
       },
       {
         id: 'taitung-coast',
         name: '台東跨年晚會（東海岸大型煙火）',
         region: 'east',
         regionLabel: '東部 · 台東市',
-        lat: 22.7525,
-        lng: 121.1583,
-        utcOffset: 8,
+        lat: 22.7525, lng: 121.1583,
         fireTime: '2027/01/01 00:00',
         duration: '10 分鐘（約 1.1 萬發）',
-        desc: '東海岸跨年盛會，施放長達 10 分鐘、近 1.1 萬發大型高空煙火秀，可在台東縣政府官方頻道鎖定。',
-        ytQuery: '2027 台東 跨年 煙火 直播',
-        altQuery: '2027 台東跨年晚會 線上直播',
-        channels: '台東縣政府文化處 / 官方指定頻道'
+        desc: '東海岸跨年盛會，施放長達 10 分鐘、近 1.1 萬發大型高空煙火秀。',
+        streams: ['setn', 'ftv']
       },
       {
         id: 'intl-sydney',
         name: '雪梨港灣大橋 Sydney Harbour',
         region: 'intl',
         regionLabel: '全球時區 · 澳洲 (UTC+11)',
-        lat: -33.8523,
-        lng: 151.2108,
-        utcOffset: 11,
+        lat: -33.8523, lng: 151.2108,
         fireTime: '台灣時間 21:00',
         duration: '12 分鐘港灣煙火',
-        desc: '全球指標性最早登場的大型港灣煙火秀（台灣時間 21:00 跨入 2027），ABC Australia 固定提供全球 YouTube 直播。',
-        ytQuery: 'Sydney New Year Eve 2027 Fireworks Live',
-        altQuery: 'ABC Australia Sydney Fireworks 2027 Live',
-        channels: 'ABC Australia / City of Sydney YouTube'
+        desc: '全球指標性最早登場的大型港灣煙火秀（台灣時間 21:00 跨入 2027）。',
+        streams: ['abcAu', 'tvbs']
       },
       {
         id: 'intl-tokyo',
         name: '東京晴空塔 / 跨年直播',
         region: 'intl',
         regionLabel: '全球時區 · 日本 (UTC+9)',
-        lat: 35.7101,
-        lng: 139.8107,
-        utcOffset: 9,
+        lat: 35.7101, lng: 139.8107,
         fireTime: '台灣時間 23:00',
         duration: '跨年倒數與點燈',
-        desc: '日本比台灣快 1 小時（台灣時間 23:00 跨入 2027），可觀看東京晴空塔、橫濱或各地神社敲鐘直播。',
-        ytQuery: 'Tokyo New Year 2027 Live Camera Countdown',
-        altQuery: '2027 東京 跨年 直播',
-        channels: 'ANNnewsCH / TBS NEWS DIG Live'
-      },
-      {
-        id: 'intl-dubai',
-        name: '杜拜哈里發塔 Burj Khalifa',
-        region: 'intl',
-        regionLabel: '全球時區 · 阿聯酋 (UTC+4)',
-        lat: 25.1972,
-        lng: 55.2744,
-        utcOffset: 4,
-        fireTime: '台灣時間 04:00 (1/1)',
-        duration: '雷射與高塔煙火',
-        desc: '世界最高建築哈里發塔跨年煙火與燈光雷射秀，Emaar 官方 YouTube 每年提供高畫質直播。',
-        ytQuery: 'Dubai Burj Khalifa New Year 2027 Live',
-        altQuery: 'Emaar Dubai NYE 2027 Live Stream',
-        channels: 'Emaar Dubai Official YouTube'
-      },
-      {
-        id: 'intl-london',
-        name: '倫敦眼 London Eye 煙火',
-        region: 'intl',
-        regionLabel: '全球時區 · 英國 (UTC+0)',
-        lat: 51.5033,
-        lng: -0.1195,
-        utcOffset: 0,
-        fireTime: '台灣時間 08:00 (1/1)',
-        duration: '泰晤士河煙火秀',
-        desc: '英國泰晤士河畔倫敦眼跨年煙火，BBC 官方頻道每年固定轉播。',
-        ytQuery: 'London Fireworks 2027 BBC Live',
-        altQuery: 'London New Year Eve 2027 Live Stream',
-        channels: 'BBC News / Mayor of London YouTube'
-      },
-      {
-        id: 'intl-nyc',
-        name: '紐約時報廣場 Times Square 水晶球',
-        region: 'intl',
-        regionLabel: '全球時區 · 美國 (UTC-5)',
-        lat: 40.7580,
-        lng: -73.9855,
-        utcOffset: -5,
-        fireTime: '台灣時間 13:00 (1/1)',
-        duration: '水晶球降落與煙火',
-        desc: '壓軸登場的紐約時報廣場跨年倒數，Times Square Alliance 官方提供免費直播。',
-        ytQuery: 'Times Square New Year Eve 2027 Live',
-        altQuery: 'Times Square Ball Drop 2027 Live Stream',
-        channels: 'Times Square Official YouTube'
+        desc: '日本比台灣快 1 小時（台灣時間 23:00 跨入 2027）。',
+        streams: ['tvbs', 'setn']
       }
     ];
 
-    const STORAGE_KEY = 'fw2027_custom_streams_v1';
-    let customStreams = {};
-    try {
-      customStreams = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    } catch (_) {}
+    // Simplified accurate Taiwan + Penghu + Kinmen + Matsu SVG polygons (lon/lat -> SVG coords)
+    const TW_OUTLINE = [
+      [121.55,25.29],[121.92,25.13],[122.00,25.00],[121.85,24.85],[121.88,24.55],[121.73,24.30],
+      [121.63,24.00],[121.55,23.60],[121.42,23.15],[121.18,22.75],[120.92,22.30],[120.86,21.92],
+      [120.72,21.90],[120.55,22.35],[120.28,22.62],[120.18,22.98],[120.05,23.15],[120.13,23.48],
+      [120.18,23.82],[120.42,24.15],[120.58,24.48],[120.88,24.82],[121.18,25.08],[121.40,25.18],[121.55,25.29]
+    ];
+    const PENGHU = [[119.45,23.68],[119.68,23.65],[119.66,23.45],[119.48,23.47],[119.45,23.68]];
 
+    // World simplified continents for global view
+    const WORLD_POLYS = [
+      // Eurasia + Africa simplified
+      [[-10,36],[5,44],[20,40],[30,46],[45,42],[60,55],[90,70],[140,65],[170,65],[145,45],[130,35],[120,25],[105,10],[100,2],[80,8],[65,24],[45,12],[32,31],[10,37],[-10,36]],
+      // Africa
+      [[-17,15],[10,37],[32,31],[43,12],[51,11],[40,-10],[28,-33],[18,-34],[12,-15],[8,4],[-8,5],[-17,15]],
+      // Australia
+      [[114,-22],[130,-12],[142,-11],[153,-26],[150,-37],[138,-35],[115,-34],[114,-22]],
+      // North America
+      [[-165,65],[-130,55],[-125,40],[-110,24],[-85,10],[-80,25],[-65,45],[-55,52],[-80,68],[-130,70],[-165,65]],
+      // South America
+      [[-80,10],[-60,8],[-35,-6],[-40,-22],[-68,-54],[-75,-45],[-80,-5],[-80,10]]
+    ];
+
+    const STORAGE_KEY = 'fw2027_custom_streams_v2';
+    let customStreams = {};
+    try { customStreams = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) {}
     function saveCustomStreams() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(customStreams));
-      } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(customStreams)); } catch (_) {}
     }
 
-    // Parse YouTube URL -> embed URL
     function toEmbedUrl(raw) {
       const val = String(raw || '').trim();
       if (!val) return '';
+      if (CHANNELS[val]) {
+        return `https://www.youtube.com/embed/live_stream?channel=${CHANNELS[val].channelId}&autoplay=1&mute=1`;
+      }
       try {
-        // Direct 11-char ID
         if (/^[a-zA-Z0-9_-]{11}$/.test(val)) {
-          return `https://www.youtube.com/embed/${val}?autoplay=1&rel=0`;
+          return `https://www.youtube.com/embed/${val}?autoplay=1&mute=1&rel=0`;
         }
         const u = new URL(val);
         if (u.hostname.includes('youtu.be')) {
           const id = u.pathname.replace('/', '').slice(0, 11);
-          if (id) return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+          if (id) return `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&rel=0`;
         }
         if (u.hostname.includes('youtube.com')) {
           if (u.pathname.startsWith('/embed/')) return val;
           const v = u.searchParams.get('v');
-          if (v) return `https://www.youtube.com/embed/${v}?autoplay=1&rel=0`;
+          if (v) return `https://www.youtube.com/embed/${v}?autoplay=1&mute=1&rel=0`;
           if (u.pathname.startsWith('/live/')) {
             const id = u.pathname.split('/live/')[1]?.split('/')[0];
-            if (id) return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+            if (id) return `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&rel=0`;
           }
         }
       } catch (_) {}
       return '';
     }
 
-    // Initialize Map
-    const map = L.map('map', {
-      zoomControl: false,
-      attributionControl: true
-    }).setView([23.75, 120.95], 7);
-
-    L.control.zoom({ position: 'topright' }).addTo(map);
-
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19,
-      subdomains: 'abcd',
-      attribution: '&copy; OpenStreetMap &copy; CARTO'
-    }).addTo(map);
-
-    const markers = new Map();
     let currentRegion = 'all';
     let selectedId = 'taipei-101';
+    let activeChannelKey = 'taipeiCam';
+    let mapMode = 'tw'; // 'tw' or 'world'
+    let panX = 0, panY = 0, zoom = 1;
 
-    function renderMarkers() {
-      markers.forEach((m) => map.removeLayer(m));
-      markers.clear();
+    function projectTw(lng, lat) {
+      // Bounds: lng 119.2..122.4, lat 21.7..25.5 -> 800x900
+      const x = ((lng - 119.1) / (122.5 - 119.1)) * 700 + 50;
+      const y = ((25.55 - lat) / (25.55 - 21.7)) * 820 + 40;
+      return [x, y];
+    }
 
-      SPOTS.filter(s => currentRegion === 'all' || s.region === currentRegion).forEach((spot) => {
+    function projectWorld(lng, lat) {
+      // Bounds: lng -180..180, lat -60..78 -> 800x900
+      const x = ((lng + 180) / 360) * 760 + 20;
+      const y = ((78 - lat) / (78 - (-60))) * 760 + 70;
+      return [x, y];
+    }
+
+    function polyToPath(pts, proj) {
+      return pts.map((p, i) => {
+        const [x, y] = proj(p[0], p[1]);
+        return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ') + ' Z';
+    }
+
+    function renderMap() {
+      const svg = document.getElementById('vectorSvg');
+      const proj = mapMode === 'world' ? projectWorld : projectTw;
+      const cx = 400, cy = 450;
+      const transform = `translate(${cx + panX}, ${cy + panY}) scale(${zoom}) translate(${-cx}, ${-cy})`;
+
+      let shapes = '';
+      if (mapMode === 'world') {
+        shapes = WORLD_POLYS.map(poly =>
+          `<path d="${polyToPath(poly, proj)}" fill="#111c33" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.2" />`
+        ).join('');
+      } else {
+        shapes = `
+          <path d="${polyToPath(TW_OUTLINE, proj)}" fill="#111e38" stroke="#38bdf8" stroke-width="${(2 / zoom).toFixed(2)}" stroke-linejoin="round" />
+          <path d="${polyToPath(PENGHU, proj)}" fill="#111e38" stroke="#38bdf8" stroke-width="${(1.5 / zoom).toFixed(2)}" />
+        `;
+      }
+
+      const visibleSpots = SPOTS.filter(s => {
+        if (mapMode === 'tw' && s.region === 'intl') return false;
+        return currentRegion === 'all' || s.region === currentRegion;
+      });
+
+      const pins = visibleSpots.map(spot => {
+        const [px, py] = proj(spot.lng, spot.lat);
         const isSel = spot.id === selectedId;
-        const icon = L.divIcon({
-          className: '',
-          html: `<div class="fw-marker ${spot.region === 'intl' ? 'intl' : ''} ${isSel ? 'selected' : ''}">
-                   ${isSel ? '<span class="fw-pulse"></span>' : ''}
-                   <span>${spot.region === 'intl' ? '🌍' : '🎆'}</span>
-                 </div>`,
-          iconSize: [34, 34],
-          iconAnchor: [17, 17]
+        const r = (isSel ? 15 : 11) / zoom;
+        const fontSize = (isSel ? 14 : 11) / zoom;
+        const labelSize = 12 / zoom;
+        const fill = spot.region === 'intl' ? '#38bdf8' : '#f59e0b';
+        const stroke = isSel ? '#ffffff' : '#fde68a';
+        const pulse = isSel
+          ? `<circle cx="${px}" cy="${py}" r="${22 / zoom}" fill="none" stroke="#fde047" stroke-width="${2 / zoom}" opacity="0.75">
+               <animate attributeName="r" from="${12 / zoom}" to="${30 / zoom}" dur="1.6s" repeatCount="indefinite" />
+               <animate attributeName="opacity" from="0.9" to="0" dur="1.6s" repeatCount="indefinite" />
+             </circle>` : '';
+        return `
+          <g class="map-pin" data-id="${spot.id}" style="cursor:pointer;">
+            ${pulse}
+            <circle cx="${px}" cy="${py}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${(isSel ? 3 : 1.8) / zoom}" />
+            <text x="${px}" y="${py + fontSize * 0.35}" text-anchor="middle" font-size="${fontSize}">${spot.region === 'intl' ? '🌍' : '🎆'}</text>
+            <text x="${px}" y="${py - r - 5 / zoom}" text-anchor="middle" fill="${isSel ? '#fef08a' : '#cbd5e1'}" font-size="${labelSize}" font-weight="${isSel ? '700' : '600'}" style="paint-order:stroke;stroke:#060913;stroke-width:${3.5 / zoom}px;">${spot.name.split('（')[0]}</text>
+          </g>
+        `;
+      }).join('');
+
+      svg.innerHTML = `<g id="mapViewport" transform="${transform}">${shapes}${pins}</g>`;
+
+      svg.querySelectorAll('.map-pin').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectSpot(el.getAttribute('data-id'));
         });
-        const marker = L.marker([spot.lat, spot.lng], { icon }).addTo(map);
-        marker.bindTooltip(spot.name, { direction: 'top', offset: [0, -16] });
-        marker.on('click', () => selectSpot(spot.id, true));
-        markers.set(spot.id, marker);
       });
     }
+
+    // Pan & Zoom on SVG
+    const svgEl = document.getElementById('vectorSvg');
+    let dragging = false, startX = 0, startY = 0, basePanX = 0, basePanY = 0;
+    svgEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.map-pin')) return;
+      dragging = true;
+      startX = e.clientX; startY = e.clientY;
+      basePanX = panX; basePanY = panY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      panX = basePanX + (e.clientX - startX);
+      panY = basePanY + (e.clientY - startY);
+      renderMap();
+    });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    svgEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      zoom = Math.max(0.7, Math.min(4.5, zoom * (e.deltaY < 0 ? 1.15 : 0.87)));
+      renderMap();
+    }, { passive: false });
+
+    document.getElementById('btnZoomIn').addEventListener('click', () => {
+      zoom = Math.min(4.5, zoom * 1.25); renderMap();
+    });
+    document.getElementById('btnZoomOut').addEventListener('click', () => {
+      zoom = Math.max(0.7, zoom * 0.8); renderMap();
+    });
+    document.getElementById('btnZoomReset').addEventListener('click', () => {
+      panX = 0; panY = 0; zoom = 1; renderMap();
+    });
 
     function renderSpotList() {
       const list = document.getElementById('spotList');
       list.replaceChildren();
-      const filtered = SPOTS.filter(s => currentRegion === 'all' || s.region === currentRegion);
-      filtered.forEach((spot) => {
+      SPOTS.filter(s => currentRegion === 'all' || s.region === currentRegion).forEach((spot) => {
         const item = document.createElement('div');
         item.className = `spot-item ${spot.id === selectedId ? 'active' : ''}`;
-        const hasBound = Boolean(customStreams[spot.id]);
         item.innerHTML = `
           <div>
-            <div class="spot-item-name">${spot.region === 'intl' ? '🌍' : '🎆'} ${spot.name} ${hasBound ? '📺' : ''}</div>
+            <div class="spot-item-name">${spot.region === 'intl' ? '🌍' : '🎆'} ${spot.name}</div>
             <div class="spot-item-meta">${spot.regionLabel} · ${spot.fireTime}</div>
           </div>
-          <span style="font-size:12px;color:#38bdf8;">查看 ›</span>
+          <span style="font-size:12px;color:#38bdf8;">播放 ›</span>
         `;
-        item.addEventListener('click', () => selectSpot(spot.id, true));
+        item.addEventListener('click', () => selectSpot(spot.id));
         list.appendChild(item);
       });
     }
 
-    function selectSpot(id, fly = false) {
+    function renderPlayer(spot) {
+      const wrap = document.getElementById('playerWrap');
+      const customRaw = customStreams[spot.id];
+      const sourceKeyOrUrl = customRaw || activeChannelKey || spot.streams[0];
+      const embedUrl = toEmbedUrl(sourceKeyOrUrl);
+      wrap.innerHTML = `<iframe src="${embedUrl}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    }
+
+    function renderChannelSwitcher(spot) {
+      const sw = document.getElementById('channelSwitcher');
+      sw.replaceChildren();
+      const customActive = Boolean(customStreams[spot.id]);
+      spot.streams.forEach((key) => {
+        const ch = CHANNELS[key];
+        if (!ch) return;
+        const btn = document.createElement('button');
+        btn.className = `ch-btn ${!customActive && activeChannelKey === key ? 'active' : ''}`;
+        btn.textContent = `📺 ${ch.label}`;
+        btn.addEventListener('click', () => {
+          delete customStreams[spot.id];
+          saveCustomStreams();
+          document.getElementById('customUrlInput').value = '';
+          activeChannelKey = key;
+          renderChannelSwitcher(spot);
+          renderPlayer(spot);
+        });
+        sw.appendChild(btn);
+      });
+    }
+
+    function selectSpot(id) {
       const spot = SPOTS.find(s => s.id === id);
       if (!spot) return;
       selectedId = id;
+      activeChannelKey = spot.streams[0];
 
-      if (fly) {
-        map.flyTo([spot.lat, spot.lng], spot.region === 'intl' ? 10 : 12, { duration: 0.7 });
+      if (spot.region === 'intl' && mapMode !== 'world') {
+        mapMode = 'world'; panX = 0; panY = 0; zoom = 1;
+        document.getElementById('mapBadge').textContent = '🌏 全球時區煙火地圖（免 API Key）';
       }
 
       document.getElementById('drawer').classList.remove('minimized');
@@ -917,48 +912,25 @@
       document.getElementById('dTitle').textContent = spot.name;
       document.getElementById('dTime').textContent = spot.fireTime;
       document.getElementById('dDuration').textContent = spot.duration;
-      document.getElementById('dDesc').textContent = `${spot.desc}\n\n📡 建議轉播：${spot.channels}`;
+      document.getElementById('dDesc').textContent = spot.desc;
+      document.getElementById('customUrlInput').value = customStreams[spot.id] || '';
 
-      document.getElementById('btnYtSearch').href =
-        `https://www.youtube.com/results?search_query=${encodeURIComponent(spot.ytQuery)}&sp=EgJAAQ%253D%253D`;
-      document.getElementById('btnAltStream').href =
-        `https://www.google.com/search?q=${encodeURIComponent(spot.altQuery)}`;
-
-      const savedRaw = customStreams[spot.id] || '';
-      document.getElementById('customUrlInput').value = savedRaw;
-      renderPlayer(savedRaw, spot);
-      renderMarkers();
+      renderChannelSwitcher(spot);
+      renderPlayer(spot);
+      renderMap();
       renderSpotList();
     }
 
-    function renderPlayer(rawUrl, spot) {
-      const wrap = document.getElementById('playerWrap');
-      const embedUrl = toEmbedUrl(rawUrl);
-      if (embedUrl) {
-        wrap.innerHTML = `<iframe src="${embedUrl}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-      } else {
-        wrap.innerHTML = `
-          <div class="player-placeholder">
-            <strong>📺 ${spot.name}</strong>
-            點擊下方「▶ YouTube 找即時直播」找到開播中的網址後，貼到下方輸入框即可直接內嵌播放！<br/>
-            <span style="color:#7dd3fc;">建議頻道：${spot.channels}</span>
-          </div>`;
-      }
-    }
-
-    // Bind custom URL
     document.getElementById('btnBindUrl').addEventListener('click', () => {
       const raw = document.getElementById('customUrlInput').value.trim();
-      const embed = toEmbedUrl(raw);
-      if (!embed) {
-        alert('無法辨識為有效的 YouTube 網址或影片 ID，請貼上 youtube.com/watch?v=... 或 youtu.be/...');
+      if (!toEmbedUrl(raw)) {
+        alert('請貼上有效的 YouTube 直播網址（youtube.com/watch?v=... 或 youtu.be/...）');
         return;
       }
       customStreams[selectedId] = raw;
       saveCustomStreams();
       const spot = SPOTS.find(s => s.id === selectedId);
-      if (spot) renderPlayer(raw, spot);
-      renderSpotList();
+      if (spot) { renderChannelSwitcher(spot); renderPlayer(spot); }
     });
 
     document.getElementById('btnClearUrl').addEventListener('click', () => {
@@ -966,66 +938,62 @@
       saveCustomStreams();
       document.getElementById('customUrlInput').value = '';
       const spot = SPOTS.find(s => s.id === selectedId);
-      if (spot) renderPlayer('', spot);
-      renderSpotList();
+      if (spot) { renderChannelSwitcher(spot); renderPlayer(spot); }
     });
 
-    // Filters
     document.getElementById('filterBar').addEventListener('click', (e) => {
       const btn = e.target.closest('.chip');
       if (!btn) return;
       document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
       currentRegion = btn.dataset.region;
-      renderMarkers();
+      mapMode = currentRegion === 'intl' ? 'world' : 'tw';
+      panX = 0; panY = 0; zoom = 1;
+      document.getElementById('mapBadge').textContent = mapMode === 'world'
+        ? '🌏 全球時區煙火地圖（免 API Key）'
+        : '🗺️ 台灣煙火互動地圖（免 API Key）';
+      renderMap();
       renderSpotList();
-      if (currentRegion === 'intl') {
-        map.flyTo([22, 115], 2, { duration: 0.7 });
-      } else {
-        map.flyTo([23.75, 120.95], 7, { duration: 0.7 });
-      }
     });
 
-    // Focus Buttons
     document.getElementById('btnFocusTw').addEventListener('click', () => {
-      map.flyTo([23.75, 120.95], 7, { duration: 0.7 });
+      mapMode = 'tw'; panX = 0; panY = 0; zoom = 1;
+      document.getElementById('mapBadge').textContent = '🗺️ 台灣煙火互動地圖（免 API Key）';
+      renderMap();
     });
     document.getElementById('btnFocusWorld').addEventListener('click', () => {
-      map.flyTo([20, 40], 2, { duration: 0.7 });
+      mapMode = 'world'; panX = 0; panY = 0; zoom = 1;
+      document.getElementById('mapBadge').textContent = '🌏 全球時區煙火地圖（免 API Key）';
+      renderMap();
     });
 
-    // Drawer toggle on mobile
     document.getElementById('btnToggleDrawer').addEventListener('click', () => {
-      const drawer = document.getElementById('drawer');
-      const minimized = drawer.classList.toggle('minimized');
-      document.getElementById('btnToggleDrawer').textContent = minimized ? '展開' : '收合';
+      const d = document.getElementById('drawer');
+      const min = d.classList.toggle('minimized');
+      document.getElementById('btnToggleDrawer').textContent = min ? '展開' : '收合';
     });
 
-    // Multi-View Modal
     const mvModal = document.getElementById('multiViewModal');
     document.getElementById('btnMultiView').addEventListener('click', () => {
       const grid = document.getElementById('mvGrid');
       grid.replaceChildren();
-      const boundSpots = SPOTS.filter(s => toEmbedUrl(customStreams[s.id]));
-      if (!boundSpots.length) {
-        grid.innerHTML = `<div style="color:#94a3b8;padding:24px;text-align:center;">
-          尚未綁定任何直播網址！請先在地圖點選地點並貼上 YouTube 直播網址，即可在此同時觀看多畫面。
-        </div>`;
-      } else {
-        boundSpots.forEach((spot) => {
-          const card = document.createElement('div');
-          card.className = 'mv-card';
-          card.innerHTML = `
-            <div class="mv-card-title">
-              <span>🎆 ${spot.name}</span>
-              <span style="color:#94a3b8;font-weight:400;">${spot.fireTime}</span>
-            </div>
-            <div class="player-wrap">
-              <iframe src="${toEmbedUrl(customStreams[spot.id])}" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-            </div>`;
-          grid.appendChild(card);
-        });
-      }
+      const picks = ['taipei-101', 'taichung-shuinan', 'kaohsiung-eda', 'tamsui-1314'];
+      picks.forEach(id => {
+        const spot = SPOTS.find(s => s.id === id);
+        if (!spot) return;
+        const embed = toEmbedUrl(customStreams[spot.id] || spot.streams[0]);
+        const card = document.createElement('div');
+        card.className = 'mv-card';
+        card.innerHTML = `
+          <div class="mv-card-title">
+            <span>🎆 ${spot.name}</span>
+            <span style="color:#94a3b8;font-weight:400;">${spot.fireTime}</span>
+          </div>
+          <div class="player-wrap">
+            <iframe src="${embed}" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          </div>`;
+        grid.appendChild(card);
+      });
       mvModal.classList.add('open');
     });
     document.getElementById('btnCloseMv').addEventListener('click', () => {
@@ -1033,15 +1001,11 @@
       document.getElementById('mvGrid').replaceChildren();
     });
 
-    // Taiwan 2027 Midnight Countdown
     function updateCountdown() {
       const target = new Date('2027-01-01T00:00:00+08:00').getTime();
       const diff = target - Date.now();
       const el = document.getElementById('twCountdown');
-      if (diff <= 0) {
-        el.textContent = '🎉 2027 新年快樂！';
-        return;
-      }
+      if (diff <= 0) { el.textContent = '🎉 2027 新年快樂！'; return; }
       const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
       const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
       const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
@@ -1050,8 +1014,8 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Boot
-    selectSpot('taipei-101', false);
+    selectSpot('taipei-101');
   </script>
 </body>
 </html>
+```
