@@ -471,12 +471,6 @@
 
     <div class="main">
       <div class="map-stage">
-        <div class="layer-bar" id="layerBar">
-          <button class="layer-btn active" data-layer="dark">🌙 夜景地圖</button>
-          <button class="layer-btn" data-layer="osm">🗺️ 街道圖</button>
-          <button class="layer-btn" data-layer="voyager">🎨 彩色圖</button>
-          <button class="layer-btn" data-layer="satellite">🛰️ 衛星圖</button>
-        </div>
         <div id="map"></div>
       </div>
 
@@ -732,6 +726,7 @@
     }
 
     // Initialize Leaflet Map with free, zero-API-key tile layers
+    // Initialize Leaflet Map with OpenStreetMap street tiles
     const map = L.map('map', {
       zoomControl: false,
       attributionControl: true
@@ -739,39 +734,10 @@
 
     L.control.zoom({ position: 'topright' }).addTo(map);
 
-    const TILE_LAYERS = {
-      dark: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        maxZoom: 19,
-        subdomains: 'abcd',
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
-      }),
-      osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap contributors'
-      }),
-      voyager: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        maxZoom: 19,
-        subdomains: 'abcd',
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
-      }),
-      satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 18,
-        attribution: '&copy; Esri'
-      })
-    };
-
-    let activeTileLayer = TILE_LAYERS.dark.addTo(map);
-
-    document.getElementById('layerBar').addEventListener('click', (e) => {
-      const btn = e.target.closest('.layer-btn');
-      if (!btn) return;
-      const key = btn.dataset.layer;
-      if (!TILE_LAYERS[key]) return;
-      document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      map.removeLayer(activeTileLayer);
-      activeTileLayer = TILE_LAYERS[key].addTo(map);
-    });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
 
     const markers = new Map();
     let currentRegion = 'all';
