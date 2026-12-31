@@ -759,7 +759,10 @@
           iconAnchor: [14, 14]
         });
         const marker = L.marker([spot.lat, spot.lng], { icon }).addTo(map);
-        marker.bindTooltip(`${spot.name}<span class="fw-label-cd" data-cd="${spot.id}">${formatSpotCd(spot)}</span>`, {
+        const labelHtml = spot.region === 'intl'
+          ? `${spot.name}<span class="fw-label-cd" data-cd="${spot.id}">${formatSpotCd(spot)}</span>`
+          : spot.name;
+        marker.bindTooltip(labelHtml, {
           permanent: true,
           direction: 'top',
           offset: [0, -14],
@@ -779,7 +782,9 @@
         div.innerHTML = `
           <div class="tile-top">
             <span>${spot.regionLabel}</span>
-            <span class="spot-cd" data-cd="${spot.id}">${formatSpotCd(spot)}</span>
+            ${spot.region === 'intl'
+              ? `<span class="spot-cd" data-cd="${spot.id}">${formatSpotCd(spot)}</span>`
+              : `<span>${spot.fireTime}</span>`}
           </div>
           <div class="tile-name">${spot.region === 'intl' ? '🌍' : '🎆'} ${spot.name}</div>
           <div class="tile-sub">${spot.duration}</div>
@@ -907,8 +912,12 @@
         el.textContent = `🇹🇼 倒數 ${h}:${m}:${s}`;
       }
       const activeSpot = SPOTS.find(s => s.id === selectedId);
-      if (activeSpot) {
-        document.getElementById('dCountdown').textContent = `當地倒數：${formatSpotCd(activeSpot)}`;
+      const dCdEl = document.getElementById('dCountdown');
+      if (activeSpot && activeSpot.region === 'intl') {
+        dCdEl.style.display = '';
+        dCdEl.textContent = `當地倒數：${formatSpotCd(activeSpot)}`;
+      } else {
+        dCdEl.style.display = 'none';
       }
       document.querySelectorAll('[data-cd]').forEach(node => {
         const sp = SPOTS.find(s => s.id === node.getAttribute('data-cd'));
