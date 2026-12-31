@@ -274,9 +274,21 @@
       color: #fff;
       border: 1px solid rgba(255, 46, 147, 0.5);
       border-radius: 6px;
-      padding: 1px 6px;
+      padding: 2px 6px;
       font-size: 11px;
       font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .fw-label-cd {
+      color: #00d9ff;
+      font-variant-numeric: tabular-nums;
+      font-size: 10px;
+      display: block;
+    }
+    .spot-cd {
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
     }
 
     /* Quick Tile Grid (like nye2027-party!) */
@@ -405,6 +417,7 @@
           <a id="btnOpenYt" class="btn-yt" href="#" target="_blank" rel="noopener noreferrer">到 YouTube 看 ↗</a>
         </div>
         <div id="dMeta" class="info-meta">--</div>
+        <div id="dCountdown" class="countdown-pill" style="align-self:flex-start;">--</div>
         <div id="dDesc" class="info-desc">--</div>
         <div class="custom-row">
           <input id="customUrlInput" type="text" placeholder="或貼上其他 YouTube 直播網址自訂播放…" />
@@ -451,6 +464,7 @@
         regionLabel: '北部 · 台北市',
         lat: 25.0339, lng: 121.5645,
         fireTime: '00:00 施放',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '360 秒煙火',
         desc: '臺北最HIGH新年城（中視、中天綜合台），卡司包含 A-Lin、YENA、5566、盧廣仲與 101 360 秒煙火。',
         ytId: 'CxXm4gmvFmE'
@@ -462,6 +476,7 @@
         regionLabel: '北部 · 淡水八里',
         lat: 25.1715, lng: 121.4342,
         fireTime: '20:27 施放',
+        targetIso: '2026-12-31T20:27:00+08:00',
         duration: '13 分 14 秒',
         desc: '全台最早跨河煙火！20:27 準時施放（東森綜合台直播）。',
         ytId: 'TpoWVegk_-Q'
@@ -473,6 +488,7 @@
         regionLabel: '北部 · 桃園高鐵站前',
         lat: 25.0131, lng: 121.2148,
         fireTime: '00:00 施放',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '跨年倒數煙火',
         desc: 'SMART ON 啟航未來（中視新聞台、中天娛樂台），高爾宣、八三夭、GX 等演出。',
         ytId: 'zPhqwstPvJU'
@@ -484,6 +500,7 @@
         regionLabel: '北部 · 新竹市',
         lat: 24.8066, lng: 120.9687,
         fireTime: '00:00 施放',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '跨年晚會直播',
         desc: '大新竹跨年晚會（東森戲劇台、民視第一台），蕭煌奇、Ozone 等演出。',
         ytId: '0ha4RoP9cfY'
@@ -495,6 +512,7 @@
         regionLabel: '中部 · 台中市',
         lat: 24.1856, lng: 120.6540,
         fireTime: '00:00 施放',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '180 秒（1,888 發）',
         desc: '台中最強跨年夜（三立都會台、台視），周湯豪、理想混蛋、美秀集團與 1888 發煙火。',
         ytId: 'ARreFcj_WFk'
@@ -506,6 +524,7 @@
         regionLabel: '中部 · 台中后里',
         lat: 24.3248, lng: 120.6975,
         fireTime: '00:00 施放',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '300 秒摩天輪秀',
         desc: '麗寶跨年演唱會（華視、三立台灣台），結合天空之夢摩天輪與 300 秒煙火。',
         ytId: 'reytmFj6WWA'
@@ -517,6 +536,7 @@
         regionLabel: '中部 · 雲林縣',
         lat: 23.7092, lng: 120.4313,
         fireTime: '00:00 施放',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '跨年煙火直播',
         desc: '雲林 Holy High 音浪全開跨年夜（雲林縣政府官方直播），理想混蛋、李千娜等演出。',
         ytId: 'rOB_dCrOqlY'
@@ -528,6 +548,7 @@
         regionLabel: '中部 · 嘉義市',
         lat: 23.4801, lng: 120.4491,
         fireTime: '00:00 施放',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '跨年晚會直播',
         desc: '嘉義市跨年晚會，9m88、梁文音、U:NUS 等演出。',
         ytId: 'K40ILwr9-yk'
@@ -539,6 +560,7 @@
         regionLabel: '南部 · 台南市',
         lat: 22.9922, lng: 120.1849,
         fireTime: '00:00 施放',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '倒數煙火秀',
         desc: '台南好YOUNG跨年晚會（TVBS、民視），Solar 頌樂、邱鋒澤、玖壹壹等演出。',
         ytId: 'sKKEEsO1cRU'
@@ -550,6 +572,7 @@
         regionLabel: '南部 · 高雄市',
         lat: 22.5951, lng: 120.3069,
         fireTime: '00:00 施放',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '亞灣跨年花火',
         desc: '高雄雄嗨趴（年代MUCH台、壹電視），日本搖滾天團 FLOW、TRASH、彭佳慧與亞灣煙火。',
         ytId: 'QpAJGpK2OU0'
@@ -561,6 +584,7 @@
         regionLabel: '東部 · 宜蘭市',
         lat: 24.7570, lng: 121.7530,
         fireTime: '00:00 施放',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '跨年煙火',
         desc: '宜蘭璀璨蘭城幸福宜市跨年晚會，魏如萱、丁噹、派偉俊等演出。',
         ytId: 'ZedaDD-tmMY'
@@ -572,6 +596,7 @@
         regionLabel: '東部 · 花蓮市',
         lat: 23.9739, lng: 121.6130,
         fireTime: '00:00 施放',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '高空星空煙火',
         desc: '花蓮東大門廣場太平洋觀光節（東森超視），溫流、5566 等演出。',
         ytId: 'nKZtpu-kq9U'
@@ -583,6 +608,7 @@
         regionLabel: '東部 · 台東市',
         lat: 22.7525, lng: 121.1583,
         fireTime: '00:00 施放',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '10 分鐘大型煙火',
         desc: '台東東漂去旅行跨年晚會，圭賢、告五人、徐佳瑩與 10 分鐘大型煙火。',
         ytId: 'tE_Ggfhwon0'
@@ -591,9 +617,10 @@
         id: 'intl-sydney',
         name: '雪梨午夜煙火',
         region: 'intl',
-        regionLabel: '全球 · 澳洲雪梨',
+        regionLabel: '全球 · 澳洲雪梨 (UTC+11)',
         lat: -33.8523, lng: 151.2108,
         fireTime: '台灣 21:00',
+        targetIso: '2027-01-01T00:00:00+11:00',
         duration: '15 分鐘',
         desc: '澳洲 ABC 官方直播雪梨港灣大橋 2027 跨年煙火。',
         ytId: 'AqN4OWOlQkA'
@@ -602,9 +629,10 @@
         id: 'intl-seoul',
         name: '首爾東大門煙火',
         region: 'intl',
-        regionLabel: '全球 · 韓國首爾',
+        regionLabel: '全球 · 韓國首爾 (UTC+9)',
         lat: 37.5665, lng: 127.0095,
         fireTime: '台灣 23:00',
+        targetIso: '2027-01-01T00:00:00+09:00',
         duration: '15 分鐘',
         desc: '首爾市政府官方跨年倒數與煙火直播。',
         ytId: 'yRyYbJipSfQ'
@@ -613,9 +641,10 @@
         id: 'intl-hk',
         name: '香港維港煙火',
         region: 'intl',
-        regionLabel: '全球 · 香港',
+        regionLabel: '全球 · 香港 (UTC+8)',
         lat: 22.2855, lng: 114.1750,
         fireTime: '台灣 00:00',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '15 分鐘',
         desc: '香港旅遊發展局官方維多利亞港跨年煙火直播。',
         ytId: '9ZmGmObEO5g'
@@ -624,20 +653,34 @@
         id: 'intl-sg',
         name: '新加坡濱海灣',
         region: 'intl',
-        regionLabel: '全球 · 新加坡',
+        regionLabel: '全球 · 新加坡 (UTC+8)',
         lat: 1.2834, lng: 103.8607,
         fireTime: '台灣 00:00',
+        targetIso: '2027-01-01T00:00:00+08:00',
         duration: '10 分鐘',
         desc: '新加坡濱海灣官方跨年煙火直播。',
         ytId: 'g092OWItdyI'
       },
       {
+        id: 'intl-bangkok',
+        name: '曼谷 ICONSIAM 煙火',
+        region: 'intl',
+        regionLabel: '全球 · 泰國曼谷 (UTC+7)',
+        lat: 13.7267, lng: 100.5105,
+        fireTime: '台灣 01:00',
+        targetIso: '2027-01-01T00:00:00+07:00',
+        duration: '10 分鐘',
+        desc: '曼谷昭披耶河畔 ICONSIAM 官方跨年煙火直播。',
+        ytId: 'gb88OJ8A-IM'
+      },
+      {
         id: 'intl-dubai',
         name: '杜拜哈里發塔',
         region: 'intl',
-        regionLabel: '全球 · 杜拜',
+        regionLabel: '全球 · 杜拜 (UTC+4)',
         lat: 25.1972, lng: 55.2744,
         fireTime: '台灣 04:00',
+        targetIso: '2027-01-01T00:00:00+04:00',
         duration: '15 分鐘',
         desc: '哈里發塔官方跨年煙火與雷射秀直播。',
         ytId: 'e9eUa-Ab06Q'
@@ -646,9 +689,10 @@
         id: 'intl-london',
         name: '倫敦泰晤士河',
         region: 'intl',
-        regionLabel: '全球 · 英國倫敦',
+        regionLabel: '全球 · 英國倫敦 (UTC+0)',
         lat: 51.5033, lng: -0.1195,
         fireTime: '台灣 08:00',
+        targetIso: '2027-01-01T00:00:00Z',
         duration: '15 分鐘',
         desc: 'BBC 官方倫敦眼泰晤士河跨年煙火直播。',
         ytId: 'M-HzzLqE8O0'
@@ -657,9 +701,10 @@
         id: 'intl-nyc',
         name: '紐約時報廣場',
         region: 'intl',
-        regionLabel: '全球 · 美國紐約',
+        regionLabel: '全球 · 美國紐約 (UTC-5)',
         lat: 40.7580, lng: -73.9855,
         fireTime: '台灣 13:00',
+        targetIso: '2027-01-01T00:00:00-05:00',
         duration: '10 分鐘',
         desc: '紐約時報廣場官方水晶球降落倒數直播。',
         ytId: 'ndBNcbSdlQk'
@@ -714,7 +759,7 @@
           iconAnchor: [14, 14]
         });
         const marker = L.marker([spot.lat, spot.lng], { icon }).addTo(map);
-        marker.bindTooltip(spot.name, {
+        marker.bindTooltip(`${spot.name}<span class="fw-label-cd" data-cd="${spot.id}">${formatSpotCd(spot)}</span>`, {
           permanent: true,
           direction: 'top',
           offset: [0, -14],
@@ -734,7 +779,7 @@
         div.innerHTML = `
           <div class="tile-top">
             <span>${spot.regionLabel}</span>
-            <span>${spot.fireTime}</span>
+            <span class="spot-cd" data-cd="${spot.id}">${formatSpotCd(spot)}</span>
           </div>
           <div class="tile-name">${spot.region === 'intl' ? '🌍' : '🎆'} ${spot.name}</div>
           <div class="tile-sub">${spot.duration}</div>
@@ -773,6 +818,7 @@
       renderPlayer(spot);
       renderMarkers();
       renderTiles();
+      updateCountdown();
     }
 
     document.getElementById('btnBindUrl').addEventListener('click', () => {
@@ -839,15 +885,35 @@
       document.getElementById('mvGrid').replaceChildren();
     });
 
+    function formatSpotCd(spot) {
+      const diff = Date.parse(spot.targetIso) - Date.now();
+      if (diff <= -900000) return '🎉 已施放';
+      if (diff <= 0) return '🎆 施放中！';
+      const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      return `⏳ ${h}:${m}:${s}`;
+    }
+
     function updateCountdown() {
       const target = new Date('2027-01-01T00:00:00+08:00').getTime();
       const diff = target - Date.now();
       const el = document.getElementById('twCountdown');
-      if (diff <= 0) { el.textContent = '🎉 2027 新年快樂！'; return; }
-      const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
-      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-      el.textContent = `🇹🇼 倒數 ${h}:${m}:${s}`;
+      if (diff <= 0) { el.textContent = '🎉 2027 新年快樂！'; }
+      else {
+        const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        el.textContent = `🇹🇼 倒數 ${h}:${m}:${s}`;
+      }
+      const activeSpot = SPOTS.find(s => s.id === selectedId);
+      if (activeSpot) {
+        document.getElementById('dCountdown').textContent = `當地倒數：${formatSpotCd(activeSpot)}`;
+      }
+      document.querySelectorAll('[data-cd]').forEach(node => {
+        const sp = SPOTS.find(s => s.id === node.getAttribute('data-cd'));
+        if (sp) node.textContent = formatSpotCd(sp);
+      });
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
